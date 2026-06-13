@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUXE WATCH - Smartwatch Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#adc6ff",
+                        "secondary": "#c8c6c8",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e3e2e7",
+                        "surface-container-highest": "#343539",
+                        "surface-variant": "#343539",
+                        "on-surface": "#e3e2e7",
+                        "on-tertiary-container": "#29292b",
+                        "primary-container": "#4b8eff",
+                        "on-primary-fixed": "#001a41",
+                        "inverse-on-surface": "#2f3034",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "on-tertiary": "#303032",
+                        "surface-container-high": "#292a2e",
+                        "on-secondary": "#303032",
+                        "surface-bright": "#38393d",
+                        "tertiary": "#c8c6c8",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "on-primary": "#002e69",
+                        "background": "#121317",
+                        "surface-container": "#1e1f23",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-tint": "#adc6ff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-surface-variant": "#c1c6d7",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#474649",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "inverse-primary": "#005bc1",
+                        "surface": "#121317",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "tertiary-container": "#919092",
+                        "on-primary-container": "#00285c",
+                        "surface-container-lowest": "#0d0e12",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#e4e2e4",
+                        "surface-container-low": "#1a1b1f",
+                        "secondary-fixed": "#e4e2e4",
+                        "secondary-container": "#474649",
+                        "surface-dim": "#121317",
+                        "outline": "#8b90a0",
+                        "on-secondary-container": "#b6b4b7",
+                        "outline-variant": "#414755",
+                        "inverse-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "container-max": "1200px",
+                        "section-gap": "120px",
+                        "stack-md": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(28, 28, 30, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(75, 142, 255, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #adc6ff 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 backdrop-blur-xl dark:bg-surface/80 docked full-width top-0 z-50 border-b border-outline-variant/30 flex justify-between items-center px-margin-desktop py-4 w-full sticky top-0 hidden md:flex">
+<div class="font-display-lg text-body-lg font-black tracking-tighter text-on-surface dark:text-on-surface">LUXE WATCH</div>
+<ul class="flex gap-gutter">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors hover:opacity-80 transition-opacity" href="#caracteristicas">Características</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors hover:opacity-80 transition-opacity" href="#saude">Saúde</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors hover:opacity-80 transition-opacity" href="#especificacoes">Especificações</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors hover:opacity-80 transition-opacity" href="#estilo">Estilo</a></li>
+</ul>
+<a class="bg-primary text-on-primary font-label-sm text-label-sm font-bold px-6 py-3 rounded-full hover:brightness-110 transition-all scale-95 active:scale-90" href="#comprar">Compre Agora</a>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-section-gap pb-section-gap overflow-hidden flex items-center justify-center min-h-[90vh]">
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/30 via-background to-background"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 grid md:grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 md:col-span-6 flex flex-col items-start gap-stack-lg fade-up">
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-headline-lg-mobile text-gradient leading-tight">Conexão Total no Seu Pulso. Saúde Sob Seu Controle.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">O equilíbrio perfeito entre produtividade, estilo e bem-estar.</p>
+<div class="flex flex-col gap-2 mt-stack-md w-full md:w-auto">
+<span class="text-on-surface-variant line-through text-sm">De R$ 289,00</span>
+<span class="font-headline-md text-headline-md text-primary mb-4">Por apenas R$ 187,00</span>
+<a class="w-full md:w-auto text-center bg-primary text-on-primary font-bold py-4 px-8 rounded-full hover:brightness-110 hover:shadow-[0_0_20px_rgba(173,198,255,0.4)] transition-all transform hover:scale-105 active:scale-95" href="#comprar">COMPRAR AGORA</a>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 flex justify-center mt-section-gap md:mt-0 fade-up" style="transition-delay: 0.2s;">
+<div class="relative w-full max-w-md aspect-square rounded-full flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
+<img alt="Smartwatch Premium LUXE WATCH em destaque com fundo escuro" class="relative z-10 w-full object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa7S-JAi4uB_PGrDLkAOWgja0TwOvi742q-NsdVC2bCFr37kZzHeGoKz5T_kQAj1WC3n0JJVOFvKaWKPNhW_GZbCCMVgVkoW9rgZzwC0nKOTItc1nOsQhZfE5-gLtGkPymI0D_SX1uNiz0A4kaJ9DVp9MruwkFjMbQWSizAmlZnJkXbHeLjxQqXWtmImdggeFmeg4VRexWitPPEiM7c9kpJhOUmfC72xeYSvaG5UMpCJYdAE_y5TcZ7kS8J8n7KEdcL6CJZuEzd0D_"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Conectividade Section -->
+<section class="py-section-gap bg-surface-container-low" id="caracteristicas">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-stack-lg fade-up">
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg text-headline-lg-mobile mb-4">Nunca Perca o que Importa.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Notificações inteligentes direto no seu pulso.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-gutter items-center">
+<div class="order-2 md:order-1 fade-up">
+<div class="glass-panel p-stack-lg rounded-xl flex flex-col gap-stack-md">
+<div class="flex items-center gap-4 p-4 bg-surface rounded-lg border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-base">Mensagens</h3>
+<p class="text-sm text-on-surface-variant">WhatsApp, SMS e mais</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface rounded-lg border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-base">Redes Sociais</h3>
+<p class="text-sm text-on-surface-variant">Instagram, Facebook, Twitter</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface rounded-lg border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">call</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-base">Chamadas</h3>
+<p class="text-sm text-on-surface-variant">Atenda e recuse rapidamente</p>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 flex justify-center fade-up">
+<img alt="Smartwatch exibindo ícones de notificação flutuando" class="w-full max-w-md rounded-xl shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRtml5BCuqinBEojlCSnCODtxauDuv-LYwI2pPG-GgVH3UTCzSH_0IZqem5yPi-4T-eRI0jC8Ec2UhkCYOWUzON7vF351aYjKKEu4ur9-ZSFr9mRKboHlcF5zsjIJWtlKIyZs1mvOJZCl4lJ3u8_DTGaj4l8lPOpdQYCZzWvM2Qs-RCGvNY5KoWKFp4sGaT6CoLpPfd2caR9M-2jFPQNOkKKGI1qHDRxAK9oSVV0MyeMe8I87tuL2te9MIVI3yK9gXQ6ejuroXNOIE"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Saúde Section -->
+<section class="py-section-gap" id="saude">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-stack-lg fade-up">
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg text-headline-lg-mobile mb-4">Seu Assistente Pessoal de Bem-estar 24/7.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Monitore sua saúde com precisão absoluta.</p>
+</div>
+<div class="grid md:grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 md:col-span-5 flex justify-center fade-up">
+<img alt="Homem correndo com smartwatch exibindo modos esportivos" class="w-full rounded-2xl shadow-2xl border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr5_UZWMWxbpAdyGNoF9eonXM2VhGDkpvczEyCrq7_AkfG9i6EKDV2AYlEUuwAgpfQwqhgPXgZN1sGrG8iZzu6oiRLfvsuubP6sx37GwuZON3oo1OhlkbiTszaLfb70pLuG4Jo88T84mHCoH9Ay_pU9fky6URYBenWhm8y5v_9oPY2CLd5m1yLOEV81Qmg8udHadtnnh7HpbMwUMSUZY3wY6-adt82WucGN5lwwIdyLHmfcXwCk_G1a267sIXfXKqO5rU3aBHkyMbQ"/>
+</div>
+<div class="col-span-12 md:col-span-7 grid grid-cols-2 gap-4 fade-up">
+<div class="glass-panel p-6 rounded-xl flex flex-col items-start gap-4 hover:border-primary/50 transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-lg">Frequência Cardíaca</h3>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-start gap-4 hover:border-primary/50 transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">blood_pressure</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-lg">Pressão Arterial</h3>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-start gap-4 hover:border-primary/50 transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bedtime</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-lg">Monitor de Sono</h3>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-start gap-4 hover:border-primary/50 transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-lg">Lembrete de Água</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Estilo Section -->
+<section class="py-section-gap bg-surface-container-low" id="estilo">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-stack-lg fade-up">
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg text-headline-lg-mobile mb-4">Exclusivo para quem valoriza estilo.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Personalize seu mostrador para qualquer ocasião.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-gutter mt-12">
+<div class="glass-panel rounded-2xl overflow-hidden fade-up">
+<img alt="Homem elegante usando smartwatch com pulseira de metal" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEv3__ROx-2DYQ9NUmbPlLZnQMn5YVADM_cEI27fJZcqaKiEPXdAfuUjuKmx20ZUdQmoqbowsSj7grJhk4vuEi33XWtnivSKi8WEH4oG-jvSSCL2MrhdlJlkh76j88GCl26GRfdxhTnBvnVwpsICvi6Mo0EIotsrvRDmaPBCV7A-vbFoZ3mY3O0lUBz0BzoMCKD7haq7_faM9HVoXkq68MgbrAdkAvItBpdLiu2cOjtKIJtkiSwwFqpiNHnxDFtEhOc44DczzA0TEb"/>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-xl mb-2">Design Premium</h3>
+<p class="text-on-surface-variant">Acabamento impecável e materiais de alta resistência.</p>
+</div>
+</div>
+<div class="glass-panel rounded-2xl overflow-hidden fade-up" style="transition-delay: 0.2s;">
+<img alt="Várias opções de mostradores de relógio na tela do celular" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC4C7GzC5989cZcC3GBSBXXUUW60dnV-4lcg-qT25VTVlrJ0hW91jgG_SkhnEAynuQekyyyo4K7k7eaUL69ao52ogissfanwyr4G4JSh6sl6o7BWgnOozPbYUwPh18Yzzf_X3MF87-kDbnHzcwFm_JHh4xfZ22Vb2NBnnsiKuBsKlUd1EmZ9anynCcLBhEX_H6-01mrtHfeNfBlGFCZ-zWdThuyaURNw7tpbZZrcxI-F8VXwBlpzfM65ehzbW3m7HCP2HZfln3ZVRR"/>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-xl mb-2">Mostradores Customizáveis</h3>
+<p class="text-on-surface-variant">Centenas de opções para combinar com seu visual diário.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Especificações Section -->
+<section class="py-section-gap" id="especificacoes">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="glass-panel rounded-3xl p-margin-mobile md:p-margin-desktop border border-outline-variant/30 glow-effect fade-up">
+<div class="grid md:grid-cols-2 gap-section-gap">
+<div>
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg text-headline-lg-mobile mb-6">Tecnologia de Ponta.</h2>
+<ul class="flex flex-col gap-4">
+<li class="flex items-center gap-3 pb-4 border-b border-white/10">
+<span class="material-symbols-outlined text-primary text-xl">language</span>
+<span>Suporte Multi-idiomas: Português, Inglês, Francês, Alemão</span>
+</li>
+<li class="flex items-center gap-3 pb-4 border-b border-white/10">
+<span class="material-symbols-outlined text-primary text-xl">directions_run</span>
+<span>Métricas de Exercício Avançadas</span>
+</li>
+<li class="flex items-center gap-3 pb-4 border-b border-white/10">
+<span class="material-symbols-outlined text-primary text-xl">battery_charging_full</span>
+<span>Bateria de Longa Duração</span>
+</li>
+<li class="flex items-center gap-3 pb-4 border-b border-white/10">
+<span class="material-symbols-outlined text-primary text-xl">verified</span>
+<span class="font-bold text-primary">Autenticidade Garantida. 100% Original.</span>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container rounded-2xl p-8 flex flex-col justify-center items-center text-center border border-primary/20 shadow-[0_0_30px_rgba(75,142,255,0.1)]" id="comprar">
+<h3 class="font-headline-md text-headline-md text-2xl mb-2">Oferta Exclusiva</h3>
+<p class="text-on-surface-variant mb-6 line-through">De R$ 289,00</p>
+<div class="text-4xl font-black text-gradient mb-8">Por apenas R$ 187,00</div>
+<button class="w-full bg-primary text-on-primary font-headline-md text-headline-md text-lg py-5 px-8 rounded-full hover:brightness-110 hover:shadow-[0_0_20px_rgba(173,198,255,0.5)] transition-all transform hover:scale-105 active:scale-95 shadow-lg">COMPRAR AGORA</button>
+<p class="text-sm text-on-surface-variant mt-4 flex items-center gap-2 justify-center">
+<span class="material-symbols-outlined text-sm">lock</span> Compra 100% Segura
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-lg w-full mt-section-gap">
+<div class="font-headline-md text-headline-md font-bold text-on-surface mb-4 md:mb-0">LUXE WATCH</div>
+<ul class="flex flex-wrap justify-center gap-6 mb-4 md:mb-0">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacidade</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Termos de Uso</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Suporte</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Revendedores</a></li>
+</ul>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">© 2024 Luxe Watch Premium. Todos os direitos reservados.</div>
+</footer>
+<!-- BottomNavBar (Mobile FAB) -->
+<div class="fixed bottom-stack-md right-margin-mobile rounded-full w-auto shadow-xl z-50 md:hidden flex items-center gap-2 px-6 py-4 bg-primary text-on-primary hover:brightness-110 hover:shadow-lg transition-all scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<a class="font-label-sm text-label-sm font-bold text-on-primary" href="#comprar">Comprar Agora</a>
+</div>
+<script>
+        // Simple Intersection Observer for fade-up animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach((element) => {
+            observer.observe(element);
+        });
+    </script>
+</body></html>
